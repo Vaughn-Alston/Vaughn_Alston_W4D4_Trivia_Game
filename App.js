@@ -2,6 +2,38 @@ import React, { useState, useCallback, useEffect } from "react";
 import { GiftedChat } from "react-native-gifted-chat";
 import {SafeAreaView, SafeAreaProvider} from 'react-native-safe-area-context';
 
+
+let QuestionArray = [
+{
+    "question" : "What is 2 + 2?",
+    "answer": "4"
+  },
+
+  {
+    "question": "What is 10 + 10?",
+     "answer": "20"
+  },
+
+  {
+    "question": "What is 50 + 10?",
+     "answer": "60"
+  },
+
+  {
+    "question": "What is 50 + 50?",
+    "answer": "60"
+  }
+];
+
+
+
+
+
+
+
+
+
+
 const CHATBOT_USER_OBJ = {
   _id: 2,
   name: "React Native Chatbot",
@@ -14,14 +46,19 @@ export default function App() {
 
 
 
-  const [question, setQuestion] = useState([]);
+
+  //This will help me restart if the story is false then don't start if it is true begin
+  const [begin, setStory] = useState(false);
+
+
+
 
 
   useEffect(() => {
     if (messages.length < 1) {
       // Add a "starting message" when chat UI first loads
       addBotMessage(
-        "Hello, welcome to simple trivia! Say 'Yes' when you're ready to play!",
+        "Say Yes to start",
       );
     }
 
@@ -35,6 +72,8 @@ export default function App() {
     });
   };
 
+
+
   const addBotMessage = (text) => {
     addNewMessage([
       {
@@ -42,12 +81,12 @@ export default function App() {
         text: text,
         createdAt: new Date(),
         user: CHATBOT_USER_OBJ,
-      },
+      },              
     ]);
-  };
+  };            
 
 
-
+  const [count, setCount] = useState(0);
 
 
 
@@ -55,23 +94,81 @@ export default function App() {
   const respondToUser = (userMessages) => {
     // console.log("Recent user msg:", userMessages[user_msg_count].text);
 
-
-  if(userMessages[0].text.toLowerCase() !== 'yes')
+// If the game hasnt started
+  if(!begin) 
   {
-    addBotMessage("Wrong");
-    
+
+      // check whether the user wants to start the game
+      if(userMessages[count].text.toLowerCase() === 'yes')
+      {
+        setStory(true);
+        GameStart();
+      }
+      else {
+
+      addBotMessage("Please Say Yes to start");
+
+      }
+  }
+   else {
+
+   
+
+    CheckAnswer(userMessages);
+    addBotMessage(count + "/ 4 Correct!");
+    addBotMessage(QuestionArray[count].question);
+
+
+
+
+   }
+
+};
+
+
+// for each point increment
+
+// Hold the answer
+const [answer, setAnswer] = useState(0);
+
+
+
+
+// Intro for the game
+const GameStart = () => {
+  addBotMessage("Welcome we will begin");
+  addBotMessage(QuestionArray[count].question);
+};
+
+
+const CheckAnswer = (userMessages) => {
+
+  const userAnswer = userMessages[0].text;
+
+  if(userAnswer == QuestionArray[count].answer)
+  {
+      addBotMessage("Correct");
+
+      setCount(count + 1);
+  
+  } 
+  else {
+
+    addBotMessage("Try Again");
+
   }
 
+}
 
 
-  else{
-
-  addBotMessage("I am da response!");
-
-  }
 
 
-  };
+
+
+
+
+
+
 
 
 
