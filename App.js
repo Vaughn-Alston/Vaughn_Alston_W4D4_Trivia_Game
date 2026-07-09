@@ -9,7 +9,12 @@ const CHATBOT_USER_OBJ = {
 };
 
 export default function App() {
+  // Here we hae a state variable that will track the users response
   const [messages, setMessages] = useState([]);
+
+
+
+  const [question, setQuestion] = useState([]);
 
 
   useEffect(() => {
@@ -19,11 +24,12 @@ export default function App() {
         "Hello, welcome to simple trivia! Say 'Yes' when you're ready to play!",
       );
     }
+
   }, []);
 
   const addNewMessage = (newMessages) => {
     setMessages((previousMessages) => {
-      // console.log("PREVIOUS MESSAGES:", previousMessages);
+       console.log("PREVIOUS MESSAGES:", previousMessages);
       // console.log("NEW MESSAGE:", newMessages);
       return GiftedChat.append(previousMessages, newMessages);
     });
@@ -40,15 +46,41 @@ export default function App() {
     ]);
   };
 
-  const respondToUser = (userMessages) => {
-    console.log("Recent user msg:", userMessages[0].text);
 
-    // addBotMessage("I am da response!");
+
+
+
+
+
+  const respondToUser = (userMessages) => {
+    // console.log("Recent user msg:", userMessages[user_msg_count].text);
+
+
+  if(userMessages[0].text.toLowerCase() !== 'yes')
+  {
+    addBotMessage("Wrong");
+    
+  }
+
+
+
+  else{
+
+  addBotMessage("I am da response!");
+
+  }
+
+
   };
+
+
 
   const onSend = useCallback((messages = []) => {
     addNewMessage(messages);
   }, []);
+
+
+
 
   return (
     <SafeAreaProvider>
@@ -64,7 +96,7 @@ export default function App() {
             _id: 1,
             name: "Chilla",
           }}
-          renderUsernameOnMessage={true}
+          renderUsernameOnMessage={true}  
         />
       </SafeAreaView> 
     </SafeAreaProvider>
